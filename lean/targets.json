@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055255-6208-RelativeBooleanCriterionWithOrdinaryNilpotents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be a commutative ring with identity, and let $S$ be a multiplicative submonoid of $R$. An element $a\\in R$ is $S$-idempotent if $sa=a^2$ for some $s\\in S$. Write $S\\text{-}\\mathrm{idem}(R)$ for the set of all $S$-idempotent elements. Write $\\mathrm{nil}(R)$ for the set of elements $a\\in R$ with $a^n=0$ for some positive integer $n$. The ring $R$ is $S$-Boolean if every element of $R$ is $S$-idempotent.\n\nDoes the equivalence\n$$\nR=S\\text{-}\\mathrm{idem}(R)\\cup\\mathrm{nil}(R)\n\\quad\\Longleftrightarrow\\quad\nR\\text{ is }S\\text{-Boolean}\n$$\nhold for every such pair $(R,S)$?",
+          "title": "Do relative idempotents and nilpotents characterize relative Boolean rings?",
+          "value": "The question asks whether the classical criterion by idempotent and nilpotent elements extends to relative Boolean rings for arbitrary multiplicative submonoids."
+        },
+        "zh": {
+          "statement": "设 $R$ 为含幺交换环，$S$ 为 $R$ 的乘法子幺半群。若存在 $s\\in S$ 使 $sa=a^2$，则称 $a\\in R$ 为 $S$-幂等元。记所有 $S$-幂等元组成的集合为 $S\\text{-}\\mathrm{idem}(R)$。若存在正整数 $n$ 使 $a^n=0$，则称 $a\\in R$ 为幂零元。记所有幂零元组成的集合为 $\\mathrm{nil}(R)$。若 $R$ 的每个元素都是 $S$-幂等元，则称 $R$ 为 $S$-布尔环。\n\n对每一对这样的 $(R,S)$，以下等价关系是否成立？\n$$\nR=S\\text{-}\\mathrm{idem}(R)\\cup\\mathrm{nil}(R)\n\\quad\\Longleftrightarrow\\quad\nR\\text{ 为 }S\\text{-布尔环}\n$$",
+          "title": "相对幂等元与普通幂零元的并集能否刻画相对布尔环？",
+          "value": "这一问题考察由幂等元与幂零元给出的经典判据能否推广到任意乘法子幺半群下的相对布尔环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Driss Bennis",
+          "Ayoub Bouziri",
+          "Shiv Datt Kumar",
+          "Tushar Singh"
+        ],
+        "locator": "Section Three, page fifteen, first question after Proposition Three dot Ten, on whether the restriction on units can be removed.",
+        "path": "README.md",
+        "prior_credit": "Bennis, Bouziri, Kumar, and Singh pose the question just after Proposition Three dot Ten. Their proposition proves the criterion when the identity is the only unit in the multiplicative subset. The preceding paragraph credits Anderson and Badawi with the classical Boolean ring criterion.",
+        "revision": "209e619268ba1efd94400768c461086e73a54314",
+        "sha256": "9b81218e68545ef82b52b6d6c1fe89d9b37e391837c7d837e1931a793c36b3f4"
+      },
+      "state": "preparing",
+      "target_digest": "80ad62ef5f6db3edfa288313ae9363f86ec219d30932393887e7e89c44ab077e"
+    }
+  }
 }
