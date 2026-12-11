@@ -24,6 +24,30 @@
           "value": "这一问题考察由幂等元与幂零元给出的经典判据能否推广到任意乘法子幺半群下的相对布尔环。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity submonoid, submonoids containing other units, submonoids containing zero and the one-element ring are all covered. The zero-containing case is consistent with the authors’ explicit discussion of projected multiplicative subsets on page eleven.",
+        "correspondence": {
+          "conclusion": "The equality of the whole ring with the union of relative idempotent and ordinary nilpotent elements is equivalent to the whole ring being relative Boolean. The left-to-right direction is the substantive open question.",
+          "correspondence": "The target expands the two sets into their membership predicates and their covering equality into a universal disjunction. Its right-hand side is universal relative idempotence. The same ring and submonoid occur on both sides of the biconditional.",
+          "definitions": "Page one defines ordinary nilpotence by a positive exponent giving zero. Section Two, page two, defines relative idempotence by a witness in the multiplicative subset multiplying the element to its square. Section Three, page twelve, defines relative Booleanity element by element.",
+          "hypotheses": "The common setting is a commutative unital ring and a multiplicative submonoid, which can contain additional units or zero. Witnesses for relative idempotence are chosen for each element.",
+          "reviewer": "site-review-U3hNb_5kxO5GYT_CiiiWBCittfCvZDJqy-gIFMV_Vtg",
+          "scope": "The first independent question after Proposition Three dot Ten retains ordinary nilpotence and deletes the restriction on units. The following question substitutes relative nilpotence, and the earlier Problem Two dot Nine concerns relative regular elements under addition.",
+          "source_statement": "In Section Three, page fifteen, Proposition Three dot Ten states the equivalence with the condition that the identity is the sole unit in the multiplicative subset. The first clause of the following open-question paragraph asks whether that condition can be removed."
+        },
+        "dependencies": "The frozen file imports Mathlib and uses standard ring, submonoid, natural-number and logical operations. Relative idempotence and ordinary nilpotence are expanded in the target. The fixed additive-closure declarations solve the distinct Problem Two dot Nine.",
+        "domains": "The outer binders quantify over arbitrary commutative rings with identity and multiplicative submonoids of their carriers. Relative witnesses are ring elements in the given submonoid and nilpotence exponents are strictly positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "9271f1504c9c7efe6ba6f2890f7750b197559da4db516ff312c9158e6fb5260e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30aa605aeb6278fd446331547a8665ce001ca0979b7c60850eebe5a139d7d5cc"
+        },
+        "nonvacuity": "Both the universal domain and the covering condition admit instances. The handoff supplies the ring of integers modulo four with its unit submonoid, where the covering condition holds while the relative Boolean conclusion fails at the class of two.",
+        "preparer": "site-publication-209e619268ba1efd94400768c461086e73a54314",
+        "reviewer": "site-review-U3hNb_5kxO5GYT_CiiiWBCittfCvZDJqy-gIFMV_Vtg",
+        "source_sha256": "9b81218e68545ef82b52b6d6c1fe89d9b37e391837c7d837e1931a793c36b3f4",
+        "target_digest": "80ad62ef5f6db3edfa288313ae9363f86ec219d30932393887e7e89c44ab077e"
+      },
       "source": {
         "authors": [
           "Driss Bennis",
@@ -37,7 +61,7 @@
         "revision": "209e619268ba1efd94400768c461086e73a54314",
         "sha256": "9b81218e68545ef82b52b6d6c1fe89d9b37e391837c7d837e1931a793c36b3f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "80ad62ef5f6db3edfa288313ae9363f86ec219d30932393887e7e89c44ab077e"
     }
   }
