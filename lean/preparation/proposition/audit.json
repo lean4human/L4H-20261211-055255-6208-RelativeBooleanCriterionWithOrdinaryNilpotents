@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-element ring and the singleton submonoid containing the identity are included. Multiplicative submonoids containing zero are permitted by the discussion on page eleven.",
+      "clause": "ring-and-multiplicative-submonoid",
+      "conclusion": "Both sides of the subsequent equivalence are properties of the same arbitrary ring and chosen multiplicative submonoid under this binder.",
+      "definitions": "The commutative ring instance supplies zero, one, addition, multiplication and the ring laws. A submonoid includes the multiplicative identity and is closed under products.",
+      "dependencies": "The only import is Mathlib, which supplies the ring and submonoid structures used directly by the target.",
+      "hypotheses": "The opening convention on page one specifies commutative rings with identity and multiplicative subsets. The target retains exactly this algebraic setting.",
+      "nonvacuity": "The identity and the entire multiplicative carrier each define submonoids in a unital ring, so the universally quantified domain has concrete instances.",
+      "quantifiers": "The outer universal quantifier ranges over arbitrary carrier types with a commutative unital ring structure and then over every multiplicative submonoid of that ring.",
+      "scope_and_credit": "The algebraic convention comes from Bennis, Bouziri, Kumar and Singh, page one. The first question after Proposition Three dot Ten removes the extra restriction on units.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one satisfy the predicate with witness one. Every element of the submonoid satisfies it with itself as witness, as in Remarks Two dot Two.",
+      "clause": "relative-idempotent",
+      "conclusion": "The local predicate holds exactly for elements of the relative idempotent set, so its pointwise use expresses membership in that set.",
+      "definitions": "The witness must belong to the chosen submonoid and its product with the argument must equal the square of the argument. This is the definition recalled on page two.",
+      "dependencies": "The predicate is defined within the target using ring multiplication, natural-number squaring and submonoid membership from Mathlib.",
+      "hypotheses": "The ring is commutative and unital and the witness is subject to submonoid membership. There is no additional regularity or invertibility requirement.",
+      "nonvacuity": "The predicate includes concrete elements such as zero and one, and the witness condition can fail for other elements of a ring.",
+      "quantifiers": "For each argument element in the ring, the predicate existentially selects a ring element as witness. The witness may vary with the argument.",
+      "scope_and_credit": "The paper recalls relative idempotence from its reference eight in the opening paragraph of Section Two. Its authors use that definition in their new question on page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one permits zero itself as a nilpotent. Strict positivity preserves the stated definition even when the ring is the one-element ring.",
+      "clause": "ordinary-nilpotence",
+      "conclusion": "Membership in the ordinary nilpotent set is represented by this existential statement as the second disjunct in the pointwise covering condition.",
+      "definitions": "Ordinary nilpotence is the existence of a strictly positive exponent whose power of the argument is zero, as specified in the introduction on page one.",
+      "dependencies": "Natural numbers, the strict order, the natural power operation and ring zero are provided by Mathlib, with no extra theorem assumed.",
+      "hypotheses": "The target makes the positivity condition explicit and keeps the nilpotence test independent of the chosen multiplicative submonoid.",
+      "nonvacuity": "For example, the class of two in the ring of integers modulo four has square zero and is therefore an ordinary nilpotent.",
+      "quantifiers": "The exponent is existentially quantified separately for each ring element in the covering condition, and the positive natural numbers index precisely the possible exponents.",
+      "scope_and_credit": "The ordinary nilpotent set in Proposition Three dot Ten is retained for the first question. The second clause of the open paragraph separately asks about the relative nilpotent set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ordinary idempotents satisfy the local predicate using the identity. In the zero ring this quantification is satisfied by its sole element.",
+      "clause": "relative-boolean",
+      "conclusion": "The right-hand side of the target states precisely that the entire ring is relative Boolean with respect to its chosen submonoid.",
+      "definitions": "The first item of Definitions Three dot One on page twelve defines a relative Boolean ring by relative idempotence of every ring element.",
+      "dependencies": "The right-hand side expands the local relative-idempotence predicate directly. It invokes no result about localization or uniform relative Boolean rings.",
+      "hypotheses": "The definition applies to the same ring and multiplicative submonoid as the covering condition. It imposes the relative predicate at every element.",
+      "nonvacuity": "There are relative Boolean rings, including the two-element Boolean ring with the identity submonoid. Other rings may contain elements without a relative witness.",
+      "quantifiers": "The universal quantifier ranges over all ring elements. The existential witness in the local predicate lies within this element quantifier.",
+      "scope_and_credit": "The ring property is the nonuniform relative Boolean definition in item one on page twelve, used by the same four authors in Proposition Three dot Ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the identity is the only unit in the submonoid, Proposition Three dot Ten establishes the criterion. The relaxed domain additionally allows submonoids with other units.",
+      "clause": "unrestricted-relative-boolean-criterion",
+      "conclusion": "The biconditional retains the full criterion in Proposition Three dot Ten after deletion of its extra unit condition. The reverse direction follows directly from relative Booleanity.",
+      "definitions": "Equality of the union with the whole ring is exactly pointwise coverage because both sets consist exclusively of elements of that ring. The right side expands relative Booleanity.",
+      "dependencies": "The equivalence uses the two element predicates explicitly. It depends on no imported paper theorem or assertion of the conclusion as a premise.",
+      "hypotheses": "The equivalence is posed with unrestricted multiplicative submonoids. Its left side provides the covering condition when read in the forward direction.",
+      "nonvacuity": "The supplied example of integers modulo four with its unit submonoid verifies coverage while the class of two lacks a relative-idempotence witness. This tests the substantive direction.",
+      "quantifiers": "The ring and submonoid are arbitrary under the outer universal quantifier. Every element must satisfy one of the two predicates on the left and the relative predicate on the right.",
+      "scope_and_credit": "On page fifteen the authors explicitly ask whether the unit restriction in Proposition Three dot Ten can be removed. The adjacent relative-nilpotent question and Problem Two dot Nine concern separate propositions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes singleton, whole-carrier and unit submonoids, as well as submonoids containing zero. Even when zero belongs, the square equation remains necessary for that witness.",
+      "clause": "multiplier-scope-and-local-witness",
+      "conclusion": "Both the covering condition and relative Booleanity therefore use the same unrestricted submonoid and element-dependent witnesses throughout.",
+      "definitions": "The submonoid type enforces inclusion of the identity and closure under multiplication. The relative-idempotence predicate places only a membership test on its witness.",
+      "dependencies": "The submonoid structure supplies only its defining closure properties here. The let-bound predicate uses the shared ring operations without requiring a common multiplier.",
+      "hypotheses": "Page eleven explicitly allows projected multiplicative subsets to contain zero. Page fifteen asks for removal of the restriction that the identity is the sole unit in the submonoid.",
+      "nonvacuity": "The unit submonoid of the integers modulo four includes both the identity and the class of three and supplies an instance in the enlarged domain of the question.",
+      "quantifiers": "The chosen submonoid is universally quantified independently for each ring. The relative witness is existentially chosen inside the predicate evaluated at each argument element.",
+      "scope_and_credit": "The removed restriction is exactly the condition cited by the first question after Proposition Three dot Ten. The witness convention follows Section Two and Definitions Three dot One.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30aa605aeb6278fd446331547a8665ce001ca0979b7c60850eebe5a139d7d5cc",
+  "repository": "lean4human/L4H-20261211-055255-6208-RelativeBooleanCriterionWithOrdinaryNilpotents",
+  "reviewer_operation": "site-review-U3hNb_5kxO5GYT_CiiiWBCittfCvZDJqy-gIFMV_Vtg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete first question after Proposition Three dot Ten, its stated equivalence, and the preceding convention and definitions on pages one, two, eleven and twelve. The frozen statement and target retain the ordinary nilpotent set, the element-dependent relative idempotence witness, the unrestricted multiplicative submonoid and both directions of the criterion. Every hypothesis and conclusion is covered by the clause audit. The second question in the same paragraph changes the nilpotent notion and has its own source position. The fixed additive-closure result concerns Problem Two dot Nine on page eight. The original four authors and their cited classical result are correctly credited.",
+  "source_digest": "9b81218e68545ef82b52b6d6c1fe89d9b37e391837c7d837e1931a793c36b3f4",
+  "target_id": "proposition"
+}
