@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be a commutative ring with identity, and let $S$ be a multiplicative submonoid of $R$.",
+      "id": "ring-and-multiplicative-submonoid",
+      "lean_fragment": "∀ (R : Type*) [CommRing R] (S : Submonoid R),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An element $a\\in R$ is $S$-idempotent if $sa=a^2$ for some $s\\in S$. Write $S\\text{-}\\mathrm{idem}(R)$ for the set of all $S$-idempotent elements.",
+      "id": "relative-idempotent",
+      "lean_fragment": "let isRelativeIdempotent : R → Prop := fun a =>\n      ∃ s : R, s ∈ S ∧ s * a = a ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathrm{nil}(R)$ for the set of elements $a\\in R$ with $a^n=0$ for some positive integer $n$.",
+      "id": "ordinary-nilpotence",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧ a ^ n = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ring $R$ is $S$-Boolean if every element of $R$ is $S$-idempotent.",
+      "id": "relative-boolean",
+      "lean_fragment": "(∀ a : R, isRelativeIdempotent a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the equivalence\n$$\nR=S\\text{-}\\mathrm{idem}(R)\\cup\\mathrm{nil}(R)\n\\quad\\Longleftrightarrow\\quad\nR\\text{ is }S\\text{-Boolean}\n$$\nhold for every such pair $(R,S)$?",
+      "id": "unrestricted-relative-boolean-criterion",
+      "lean_fragment": "(∀ a : R, isRelativeIdempotent a ∨ (∃ n : ℕ, 0 < n ∧ a ^ n = 0)) ↔\n      (∀ a : R, isRelativeIdempotent a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The subset $S$ contains $1$ and is closed under multiplication. It may contain units of $R$ other than $1$, and it may contain $0$. The witness $s\\in S$ for relative idempotence may depend on the element $a$.",
+      "id": "multiplier-scope-and-local-witness",
+      "lean_fragment": "∀ (R : Type*) [CommRing R] (S : Submonoid R),\n    let isRelativeIdempotent : R → Prop := fun a =>\n      ∃ s : R, s ∈ S ∧ s * a = a ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-209e619268ba1efd94400768c461086e73a54314",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the complete criterion for each commutative unital ring and multiplicative submonoid, using ordinary nilpotence and element-dependent relative idempotence witnesses in both directions of the equivalence.",
+      "credit": "Driss Bennis, Ayoub Bouziri, Shiv Datt Kumar and Tushar Singh pose this question after Proposition Three dot Ten on page fifteen of their March 2026 preprint. Their proposition establishes the restricted case. They credit Anderson and Badawi for the classical Boolean ring criterion and cite their reference eight for relative idempotence.",
+      "motivation": "The ordinary Boolean ring criterion uses idempotent and nilpotent elements. The authors ask whether its relative analogue continues to characterize relative Boolean rings when the multiplicative subset can contain additional units.",
+      "statement": "Let $R$ be a commutative ring with identity, and let $S$ be a multiplicative submonoid of $R$. An element $a\\in R$ is $S$-idempotent if $sa=a^2$ for some $s\\in S$. Write $S\\text{-}\\mathrm{idem}(R)$ for the set of all $S$-idempotent elements. Write $\\mathrm{nil}(R)$ for the set of elements $a\\in R$ with $a^n=0$ for some positive integer $n$. The ring $R$ is $S$-Boolean if every element of $R$ is $S$-idempotent.\n\nDoes the equivalence\n$$\nR=S\\text{-}\\mathrm{idem}(R)\\cup\\mathrm{nil}(R)\n\\quad\\Longleftrightarrow\\quad\nR\\text{ is }S\\text{-Boolean}\n$$\nhold for every such pair $(R,S)$?",
+      "title": "Do relative idempotents and nilpotents characterize relative Boolean rings?"
+    },
+    "zh": {
+      "contribution": "形式化目标对任意含幺交换环及其乘法子幺半群陈述完整等价关系。覆盖条件采用普通幂零性，相对幂等性的见证逐元素选取，结论保留对每个环元素的全称要求。",
+      "credit": "Driss Bennis、Ayoub Bouziri、Shiv Datt Kumar 与 Tushar Singh 在二零二六年三月预印本第十五页命题三点一零之后提出本问。该命题证明单位受到限制的情形，前一段将经典布尔环判据归功于 Anderson 与 Badawi，第二节引用该文参考文献第八项中的相对幂等性定义。",
+      "motivation": "经典布尔环可以由幂等元与普通幂零元的覆盖关系刻画。作者探询乘法子集中允许出现幺元之外的单位时，相对判据是否仍然能够刻画相对布尔环。",
+      "statement": "设 $R$ 为含幺交换环，$S$ 为 $R$ 的乘法子幺半群。若存在 $s\\in S$ 使 $sa=a^2$，则称 $a\\in R$ 为 $S$-幂等元。记所有 $S$-幂等元组成的集合为 $S\\text{-}\\mathrm{idem}(R)$。若存在正整数 $n$ 使 $a^n=0$，则称 $a\\in R$ 为幂零元。记所有幂零元组成的集合为 $\\mathrm{nil}(R)$。若 $R$ 的每个元素都是 $S$-幂等元，则称 $R$ 为 $S$-布尔环。\n\n对每一对这样的 $(R,S)$，以下等价关系是否成立？\n$$\nR=S\\text{-}\\mathrm{idem}(R)\\cup\\mathrm{nil}(R)\n\\quad\\Longleftrightarrow\\quad\nR\\text{ 为 }S\\text{-布尔环}\n$$",
+      "title": "相对幂等元与普通幂零元的并集能否刻画相对布尔环？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055255-6208-RelativeBooleanCriterionWithOrdinaryNilpotents",
+  "review_scope": {
+    "boundary_cases": "The identity submonoid, submonoids containing other units, submonoids containing zero and the one-element ring are all covered. The zero-containing case is consistent with the authors’ explicit discussion of projected multiplicative subsets on page eleven.",
+    "correspondence": {
+      "conclusion": "The equality of the whole ring with the union of relative idempotent and ordinary nilpotent elements is equivalent to the whole ring being relative Boolean. The left-to-right direction is the substantive open question.",
+      "correspondence": "The target expands the two sets into their membership predicates and their covering equality into a universal disjunction. Its right-hand side is universal relative idempotence. The same ring and submonoid occur on both sides of the biconditional.",
+      "definitions": "Page one defines ordinary nilpotence by a positive exponent giving zero. Section Two, page two, defines relative idempotence by a witness in the multiplicative subset multiplying the element to its square. Section Three, page twelve, defines relative Booleanity element by element.",
+      "hypotheses": "The common setting is a commutative unital ring and a multiplicative submonoid, which can contain additional units or zero. Witnesses for relative idempotence are chosen for each element.",
+      "reviewer": "site-review-U3hNb_5kxO5GYT_CiiiWBCittfCvZDJqy-gIFMV_Vtg",
+      "scope": "The first independent question after Proposition Three dot Ten retains ordinary nilpotence and deletes the restriction on units. The following question substitutes relative nilpotence, and the earlier Problem Two dot Nine concerns relative regular elements under addition.",
+      "source_statement": "In Section Three, page fifteen, Proposition Three dot Ten states the equivalence with the condition that the identity is the sole unit in the multiplicative subset. The first clause of the following open-question paragraph asks whether that condition can be removed."
+    },
+    "dependencies": "The frozen file imports Mathlib and uses standard ring, submonoid, natural-number and logical operations. Relative idempotence and ordinary nilpotence are expanded in the target. The fixed additive-closure declarations solve the distinct Problem Two dot Nine.",
+    "domains": "The outer binders quantify over arbitrary commutative rings with identity and multiplicative submonoids of their carriers. Relative witnesses are ring elements in the given submonoid and nilpotence exponents are strictly positive natural numbers.",
+    "nonvacuity": "Both the universal domain and the covering condition admit instances. The handoff supplies the ring of integers modulo four with its unit submonoid, where the covering condition holds while the relative Boolean conclusion fails at the class of two.",
+    "preparer": "site-publication-209e619268ba1efd94400768c461086e73a54314",
+    "reviewer": "site-review-U3hNb_5kxO5GYT_CiiiWBCittfCvZDJqy-gIFMV_Vtg",
+    "source_sha256": "9b81218e68545ef82b52b6d6c1fe89d9b37e391837c7d837e1931a793c36b3f4",
+    "target_digest": "80ad62ef5f6db3edfa288313ae9363f86ec219d30932393887e7e89c44ab077e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Driss Bennis",
+      "Ayoub Bouziri",
+      "Shiv Datt Kumar",
+      "Tushar Singh"
+    ],
+    "locator": "Section Three, page fifteen, first question after Proposition Three dot Ten, on whether the restriction on units can be removed.",
+    "path": "README.md",
+    "prior_credit": "Bennis, Bouziri, Kumar, and Singh pose the question just after Proposition Three dot Ten. Their proposition proves the criterion when the identity is the only unit in the multiplicative subset. The preceding paragraph credits Anderson and Badawi with the classical Boolean ring criterion.",
+    "revision": "209e619268ba1efd94400768c461086e73a54314",
+    "sha256": "9b81218e68545ef82b52b6d6c1fe89d9b37e391837c7d837e1931a793c36b3f4"
+  },
+  "source_digest": "9b81218e68545ef82b52b6d6c1fe89d9b37e391837c7d837e1931a793c36b3f4",
+  "sources": {
+    "README.md": {
+      "sha256": "9b81218e68545ef82b52b6d6c1fe89d9b37e391837c7d837e1931a793c36b3f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type*) [CommRing R] (S : Submonoid R),\n    let isRelativeIdempotent : R → Prop := fun a =>\n      ∃ s : R, s ∈ S ∧ s * a = a ^ 2\n    (∀ a : R, isRelativeIdempotent a ∨ (∃ n : ℕ, 0 < n ∧ a ^ n = 0)) ↔\n      (∀ a : R, isRelativeIdempotent a)\n",
+    "state": "preparing",
+    "target_digest": "80ad62ef5f6db3edfa288313ae9363f86ec219d30932393887e7e89c44ab077e"
+  },
+  "target_id": "proposition"
+}
